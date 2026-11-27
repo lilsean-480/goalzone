@@ -1,8 +1,10 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GoalZone - Watch All | By Sean Chonzi</title>
-  <meta name="theme-color" content="#0A1128">
+<meta name="theme-color" content="#0A1128">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -48,12 +50,22 @@ td,th{padding:8px 4px;border-bottom:1px solid #333;text-align:left}
 .quickBtn{background:#1E2A4A;color:#fff;border:1px solid #C9A227;padding:8px 14px;border-radius:20px;margin:4px;font-size:13px}
 .liveCard{background:#111A33;border:1px solid #333;border-radius:15px;padding:15px;margin:0 15px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .liveCard a{background:#ff1744;color:#fff;padding:10px 16px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:13px;white-space:nowrap}
-/* PROFILE - NEW */
 .profileInput{width:100%;padding:13px;border-radius:15px;border:1px solid #333;background:#0A1128;color:#fff;font-size:15px;outline:none;margin:6px 0}
 .profileInput:focus{border-color:#C9A227}
 .avatarBig{width:90px;height:90px;border-radius:50%;background:#C9A227;color:#0A1128;font-size:38px;font-weight:bold;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
 .logoutBtn{background:#ff1744;color:#fff;border:none;padding:12px;border-radius:25px;width:100%;font-weight:bold;margin-top:10px}
 .editBtn{background:#1E2A4A;color:#fff;border:1px solid #C9A227;padding:12px;border-radius:25px;width:100%;font-weight:bold;margin-top:8px}
+/* LIVE GOALS - NEW */
+.liveHeader{background:#ff1744;color:#fff;border-radius:15px;padding:12px 15px;margin:15px;display:flex;justify-content:space-between;align-items:center}
+.liveHeader span{font-weight:bold}
+.pinBtn{background:#ffcc00;color:#000;border:none;padding:9px 14px;border-radius:20px;font-weight:bold;font-size:13px}
+.notifBtn{background:#fff;color:#000;border:none;padding:9px 14px;border-radius:20px;font-weight:bold;font-size:13px}
+.liveGoalCard{background:#111A33;border:2px solid #ff1744;border-radius:15px;padding:14px;margin:0 15px 12px}
+.liveScore{font-size:28px;font-weight:900;text-align:center;margin:8px 0}
+.goalRow{background:#0A7A2F;border-radius:10px;padding:9px;margin-top:8px;font-size:14px}
+.goalRow b{color:#ffcc00}
+.minBadge{background:#ff1744;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:bold}
+.statusPill{background:#1E2A4A;border:1px solid #C9A227;padding:6px 10px;border-radius:20px;font-size:12px}
 </style>
 </head>
 <body>
@@ -64,6 +76,16 @@ td,th{padding:8px 4px;border-bottom:1px solid #333;text-align:left}
 <p id="lastUpdate" style="font-size:12px;margin-top:6px">Updated: 27 Nov 2026</p>
 </div>
 <div class="note">✅ REAL DATA • AUTO-TRY TO UPDATE ON OPEN</div>
+
+<!-- LIVE GOALS BAR - NEW -->
+<div class="liveHeader">
+<span id="liveStatus">🔴 Checking live games...</span>
+<div style="display:flex;gap:6px">
+<button class="pinBtn" onclick="pinScore()">📌 PIN</button>
+<button class="notifBtn" onclick="enableNotif()">🔔 ALERTS</button>
+</div>
+</div>
+<div id="liveGoals"></div>
 
 <div id="page-home" class="page active">
 <div class="adBox">
@@ -101,7 +123,11 @@ td,th{padding:8px 4px;border-bottom:1px solid #333;text-align:left}
 </div>
 
 <div id="page-live" class="page">
-<div class="box" style="text-align:center"><h2>🔴 LIVE - WATCH LEGALLY</h2><p style="font-size:13px;color:#aaa;margin-top:6px">No illegal streams. Only official broadcasters.</p></div>
+<div class="box" style="text-align:center"><h2>🔴 LIVE - WATCH LEGALLY</h2><p style="font-size:13px;color:#aaa;margin-top:6px">Live goals below update every 30 seconds. No illegal streams. Only official broadcasters.</p>
+<button class="searchBtn" onclick="loadLive()">↻ REFRESH LIVE GOALS NOW</button>
+<button class="editBtn" onclick="pinScore()">📌 PIN LIVE SCORE - FLOATING WINDOW</button>
+</div>
+<div id="liveGoalsPage"></div>
 <div class="liveCard"><div><b>⚡ FlashScore Live Scores</b><br><span style="font-size:12px;color:#aaa">Live scores, fast</span></div><a href="https://www.flashscore.com/" target="_blank">OPEN</a></div>
 <div class="liveCard"><div><b>📺 SuperSport / DStv</b><br><span style="font-size:12px;color:#aaa">Zimbabwe / Africa - PL, La Liga, UCL</span></div><a href="https://www.dstv.com/" target="_blank">OPEN</a></div>
 <div class="liveCard"><div><b>📺 Canal+ Sport</b><br><span style="font-size:12px;color:#aaa">Africa - Ligue 1, UCL</span></div><a href="https://www.canalplus.com/" target="_blank">OPEN</a></div>
@@ -129,11 +155,8 @@ td,th{padding:8px 4px;border-bottom:1px solid #333;text-align:left}
 </div>
 </div>
 
-<!-- PROFILE PAGE - NEW -->
 <div id="page-profile" class="page">
 <div class="box" style="text-align:center"><h2>👤 My Profile</h2><p style="font-size:13px;color:#aaa">Your GoalZone account - saved on your phone</p></div>
-
-<!-- LOGIN FORM - SHOWS IF NOT LOGGED IN -->
 <div id="loginBox" class="box">
 <h3 style="text-align:center">🔐 Log In / Create Account</h3>
 <p style="font-size:12px;color:#aaa;text-align:center;margin:6px 0">No email verification needed. Just pick a name.</p>
@@ -147,8 +170,6 @@ td,th{padding:8px 4px;border-bottom:1px solid #333;text-align:left}
 <button class="searchBtn" onclick="doLogin()">✅ LOG IN / CREATE ACCOUNT</button>
 <p style="font-size:11px;color:#888;text-align:center">Your login is saved only on this phone. If you clear browser data, you will need to log in again.</p>
 </div>
-
-<!-- PROFILE VIEW - SHOWS IF LOGGED IN -->
 <div id="profileBox" class="box" style="display:none;text-align:center">
 <div class="avatarBig" id="profileAvatar">S</div>
 <h2 id="profileName">Sean</h2>
@@ -162,10 +183,10 @@ td,th{padding:8px 4px;border-bottom:1px solid #333;text-align:left}
 <button class="editBtn" onclick="editProfile()">✏️ EDIT PROFILE</button>
 <button class="logoutBtn" onclick="doLogout()">🚪 LOG OUT</button>
 </div>
-
 <div class="box">
 <h3>⚙️ Settings</h3>
-<p style="font-size:13px;color:#aaa;margin:8px 0">🔔 Notifications: Coming soon</p>
+<p style="font-size:13px;color:#aaa;margin:8px 0">🔔 Notifications: <b id="notifStatus" style="color:#fff">Tap 🔔 ALERTS to turn ON</b></p>
+<p style="font-size:13px;color:#aaa;margin:8px 0">📌 Pin: Tap 📌 PIN to keep live score floating</p>
 <p style="font-size:13px;color:#aaa;margin:8px 0">🌙 Theme: Madrid Royal - Navy + Gold</p>
 <p style="font-size:13px;color:#aaa;margin:8px 0">📍 Location: Harare, Zimbabwe</p>
 <p style="font-size:13px;color:#aaa;margin:8px 0">ℹ️ Version: GoalZone 2.0 by Sean Chonzi</p>
@@ -184,11 +205,11 @@ td,th{padding:8px 4px;border-bottom:1px solid #333;text-align:left}
 <script>
 var badgeMap={
 "Real Madrid":86,"Barcelona":81,"Atletico Madrid":92,"Real Betis":90,"Real Sociedad":77,"Villarreal":94,"Sevilla":559,"Athletic Club":89,"Getafe":82,"Celta Vigo":558,"Espanyol":80,"Real Oviedo":87,"Elche":285,"Alaves":263,"Rayo Vallecano":84,"Valencia":95,"Mallorca":89,"Levante":88,"Osasuna":79,"Girona":298,
-"Arsenal":57,"Aston Villa":58,"Bournemouth":1044,"Brentford":402,"Brighton":397,"Burnley":328,"Chelsea":61,"Crystal Palace":354,"Everton":62,"Fulham":63,"Leeds United":341,"Liverpool":64,"Manchester City":65,"Manchester United":66,"Newcastle":67,"Nottingham Forest":351,"Sunderland":71,"Tottenham":73,"Tottenham Hotspur":73,"West Ham":563,"Wolves":76,"Man City":65,"Man United":66,"Nottingham Forest":351,
+"Arsenal":57,"Aston Villa":58,"Bournemouth":1044,"Brentford":402,"Brighton":397,"Burnley":328,"Chelsea":61,"Crystal Palace":354,"Everton":62,"Fulham":63,"Leeds United":341,"Liverpool":64,"Manchester City":65,"Manchester United":66,"Newcastle":67,"Nottingham Forest":351,"Sunderland":71,"Tottenham":73,"Tottenham Hotspur":73,"West Ham":563,"Wolves":76,"Man City":65,"Man United":66,
 "PSG":524,"Paris FC":1084,"Lille":521,"Lyon":523,"Marseille":516,"Monaco":545,"Rennes":529,"Lens":519,"Strasbourg":532,"Toulouse":511,"Lorient":525,"Brest":512,"Nice":522,"Nantes":518,"Auxerre":514,"Angers":516,"Le Havre":533,"Metz":534,
 "Napoli":113,"Inter":108,"AC Milan":98,"Juventus":109,"Roma":100,"Atalanta":102,"Bologna":103,"Lazio":110,"Como":1077,"Udinese":115,"Torino":111,"Cremonese":1123,"Sassuolo":116,"Parma":112,"Genoa":107,"Cagliari":104,"Fiorentina":99,"Lecce":1107,"Pisa":1078,"Verona":114,
 "Bayern Munich":5,"RB Leipzig":721,"Dortmund":16,"Bayer Leverkusen":3,"Stuttgart":10,"Frankfurt":19,"Hoffenheim":2,"Freiburg":11,"Wolfsburg":8,"Koln":1,"Union Berlin":28,"Monchengladbach":18,"Werder Bremen":12,"Hamburg":7,"Augsburg":20,"St Pauli":38,"Mainz":15,"Heidenheim":1231,
-"Sporting CP":498,"Club Brugge":569,"Olympiacos":553,"Galatasaray":564,"Copenhagen":568,"PSV":674,"Ajax":678,"Benfica":502,"Bodo Glimt":566,"Union Saint-Gilloise":571,"Slavia Prague":567,"Eintracht Frankfurt":19,"Pafos":1205,"Kairat Almaty":1206,"Qarabag":570,"PSV Eindhoven":674,"Lorient":525
+"Sporting CP":498,"Club Brugge":569,"Olympiacos":553,"Galatasaray":564,"Copenhagen":568,"PSV":674,"Ajax":678,"Benfica":502,"Bodo Glimt":566,"Union Saint-Gilloise":571,"Slavia Prague":567,"Eintracht Frankfurt":19,"Pafos":1205,"Kairat Almaty":1206,"Qarabag":570,"PSV Eindhoven":674
 };
 function badge(team){
   if(badgeMap[team]) return "https://crests.football-data.org/"+badgeMap[team]+".png";
@@ -299,7 +320,6 @@ html+='<a href="https://www.youtube.com/results?search_query='+encodeURIComponen
 html+='<a href="https://www.flashscore.com/search/?q='+encodeURIComponent(q)+'" target="_blank" style="display:block;background:#1E2A4A;color:#fff;border:1px solid #C9A227;padding:13px;border-radius:25px;text-decoration:none;font-weight:bold">📊 FIXTURES & RESULTS - '+q+'</a></div>';
 document.getElementById("searchResults").innerHTML=html;
 }
-// PROFILE - LOGIN SAVED ON PHONE
 function showProfile(){
 var user=null;
 try{user=JSON.parse(localStorage.getItem("goalzone_user"))}catch(e){}
@@ -343,6 +363,129 @@ document.getElementById("loginEmail").value=user.email||"";
 document.getElementById("loginTeam").value=user.team||"Real Madrid";
 }
 showProfile();
+
+// ===== LIVE GOALS + PIN + NOTIFICATIONS - NEW =====
+var lastScores = {};
+try{ lastScores = JSON.parse(localStorage.getItem("gz_lastScores")||"{}"); }catch(e){ lastScores={}; }
+var pipWin = null;
+var pinWin = null;
+var liveLeagues = ["eng.1","esp.1","ita.1","ger.1","fra.1","uefa.champions","uefa.europa","caf.nations"];
+function getSituation(comp){
+  var st = comp.status.type.state;
+  var detail = comp.status.type.detail || "";
+  var clock = comp.status.displayClock || "";
+  if(st==="pre") return "⏰ Starts: " + (comp.date ? new Date(comp.date).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : detail);
+  if(st==="in"){
+    if(detail.toLowerCase().indexOf("half")>-1) return "⏸ HALF-TIME • " + clock;
+    return "🔴 LIVE • " + (clock || detail) + " • " + detail;
+  }
+  if(st==="post") return "✅ FULL-TIME • " + detail;
+  return detail || clock;
+}
+function sendGoalNotif(title, body){
+  if(!("Notification" in window)) return;
+  if(Notification.permission==="granted"){
+    try{ new Notification(title, {body:body, icon:"icon-512.png", badge:"icon-192.png", tag:"goalzone-goal", vibrate:[200,100,200]}); }catch(e){}
+  }
+}
+function enableNotif(){
+  if(!("Notification" in window)){ alert("Notifications not supported on this browser"); return; }
+  Notification.requestPermission().then(function(p){
+    var el = document.getElementById("notifStatus");
+    if(p==="granted"){ if(el) el.innerText="ON ✅ - You will get GOAL alerts"; alert("Done ✅ Goal Alerts ON! Keep GoalZone open or installed. When a goal happens you will get a notification."); }
+    else { if(el) el.innerText="OFF - Blocked, allow in Chrome Settings"; alert("Please allow Notifications in Chrome > Site Settings > Notifications > Allow"); }
+  });
+}
+async function loadLive(){
+  var box = document.getElementById("liveGoals");
+  var boxPage = document.getElementById("liveGoalsPage");
+  var statusEl = document.getElementById("liveStatus");
+  var html = "";
+  var liveCount = 0;
+  var goalCount = 0;
+  for(var li=0; li<liveLeagues.length; li++){
+    var lg = liveLeagues[li];
+    try{
+      var res = await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+lg+"/scoreboard");
+      var data = await res.json();
+      var events = data.events || [];
+      for(var ei=0; ei<events.length; ei++){
+        var ev = events[ei];
+        var comp = ev.competitions[0];
+        var st = comp.status.type.state;
+        if(st!=="in" && st!=="post") continue;
+        var home = comp.competitors.find(function(c){return c.homeAway==="home"});
+        var away = comp.competitors.find(function(c){return c.homeAway==="away"});
+        var scoreText = home.score + " - " + away.score;
+        var situation = getSituation(comp);
+        var leagueName = (data.leagues && data.leagues[0] && data.leagues[0].name) || lg;
+        // Goals
+        var goalsHtml = "";
+        if(comp.details){
+          var goals = comp.details.filter(function(d){ return d.type && (d.type.text==="Goal" || d.scoringPlay); });
+          goalsHtml = "";
+          goals.slice().reverse().forEach(function(g){
+            var scorer = (g.athletesInvolved && g.athletesInvolved[0] && g.athletesInvolved[0].displayName) || "Goal";
+            var assist = (g.athletesInvolved && g.athletesInvolved[1] && g.athletesInvolved[1].displayName) ? " • Assist: " + g.athletesInvolved[1].displayName : "";
+            var min = (g.clock && g.clock.displayValue) || "";
+            goalsHtml += '<div class="goalRow"><span class="minBadge">'+min+'\'</span> <b>⚽ GOAL!</b> '+scorer+' <span style="color:#ccc">('+ (g.team ? g.team.displayName : '') +')</span>'+assist+' <span style="float:right;color:#ffcc00;font-weight:bold">'+(g.scoreValue||"")+'</span></div>';
+          });
+          goalCount += goals.length;
+        }
+        // Notification on NEW goal
+        var key = ev.id;
+        if(st==="in" && lastScores[key] && lastScores[key] !== scoreText){
+          sendGoalNotif("⚽ GOAL! " + home.team.displayName + " " + scoreText + " " + away.team.displayName, "GoalZone Live • " + leagueName + " • " + situation);
+        }
+        lastScores[key] = scoreText;
+        if(st==="in") liveCount++;
+        html += '<div class="liveGoalCard"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#E8C84A;font-weight:bold">'+leagueName.toUpperCase()+'</span><span class="statusPill">'+situation+'</span></div><div class="teamRow"><img class="badge" src="'+(home.team.logo||badge(home.team.displayName))+'"><b>'+home.team.displayName+'</b></div><div class="liveScore">'+scoreText+'</div><div class="teamRow"><img class="badge" src="'+(away.team.logo||badge(away.team.displayName))+'"><b>'+away.team.displayName+'</b></div>'+ (goalsHtml || (st==="in" ? '<div class="goalRow">⏳ No goal yet - Game on, waiting for first goal...</div>' : '<div class="goalRow">✅ Full Time - No more goals</div>')) +'</div>';
+      }
+    }catch(e){}
+  }
+  try{ localStorage.setItem("gz_lastScores", JSON.stringify(lastScores)); }catch(e){}
+  if(html===""){
+    if(statusEl) statusEl.innerText = "😴 No live games now";
+    var noHtml = '<div class="card" style="text-align:center"><h3>😴 No Live Games Right Now</h3><p style="font-size:13px;color:#aaa;margin-top:6px">When EPL / La Liga / UCL are playing, goals will appear here automatically every 30 seconds.<br>Tap 🔔 ALERTS to get notified when a goal happens.<br>Tap 📌 PIN to keep score floating.</p><button class="viewBtn" onclick="loadLive()">↻ CHECK AGAIN</button></div>';
+    if(box) box.innerHTML = noHtml;
+    if(boxPage) boxPage.innerHTML = noHtml;
+  } else {
+    if(statusEl) statusEl.innerText = "🔴 " + liveCount + " LIVE • " + goalCount + " Goals • Updated " + new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    if(box) box.innerHTML = html;
+    if(boxPage) boxPage.innerHTML = html;
+  }
+  updatePinned();
+}
+// PIN - Floating window
+async function pinScore(){
+  var content = document.getElementById("liveGoals").innerHTML || "No live games yet";
+  var css = "body{background:#0A1128;color:#fff;font-family:Arial;padding:12px} .liveGoalCard{background:#111A33;border:2px solid #ff1744;border-radius:12px;padding:12px;margin-bottom:10px} .liveScore{font-size:24px;font-weight:900;text-align:center} .goalRow{background:#0A7A2F;border-radius:8px;padding:8px;margin-top:6px;font-size:13px}";
+  try{
+    if(window.documentPictureInPicture){
+      if(!pipWin || pipWin.closed) pipWin = await window.documentPictureInPicture.requestWindow({width:360,height:520});
+      pipWin.document.body.innerHTML = '<style>'+css+'</style><h3>📌 GoalZone PINNED - LIVE</h3><div>'+content+'</div><p style="font-size:11px;color:#aaa">Auto-updates every 30s • By Sean Chonzi</p>';
+      alert("Pinned ✅ This small window stays on top. You can go to WhatsApp and still see the score.");
+      return;
+    }
+  }catch(e){}
+  pinWin = window.open("", "GoalZonePin", "width=360,height=520,top=80,left=80");
+  if(!pinWin){ alert("Allow Popups in Chrome, then tap PIN again."); return; }
+  pinWin.document.write('<html><head><title>GoalZone PINNED</title><style>'+css+'</style></head><body><h3>📌 GoalZone PINNED - LIVE</h3>'+content+'</body></html>');
+  alert("Pinned window opened ✅ Keep it open while you use other apps.");
+}
+function updatePinned(){
+  var content = document.getElementById("liveGoals").innerHTML;
+  if(!content) return;
+  if(pipWin && !pipWin.closed){
+    try{ pipWin.document.body.innerHTML = '<h3>📌 GoalZone PINNED - LIVE</h3><div>'+content+'</div>'; }catch(e){}
+  }
+  if(pinWin && !pinWin.closed){
+    try{ pinWin.document.body.innerHTML = '<h3>📌 GoalZone PINNED - LIVE</h3>'+content; }catch(e){}
+  }
+}
+loadLive();
+setInterval(loadLive, 30000);
+if(Notification.permission==="granted"){ var ns=document.getElementById("notifStatus"); if(ns) ns.innerText="ON ✅"; }
 </script>
 </body>
-</html>
+  </html>
