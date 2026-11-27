@@ -1,0 +1,33 @@
+{
+  "name": "GoalZone - Watch All",
+  "short_name": "GoalZone",
+  "description": "GoalZone by Sean Chonzi - Fixtures, Results, Tables, Live & Profile - Real Madrid 26/27 Kit Edition",
+  "id": "/index.html",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0A1128",
+  "theme_color": "#0A1128",
+  "orientation": "portrait",
+  "categories": ["sports", "entertainment"],
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+    }
