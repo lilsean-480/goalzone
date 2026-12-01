@@ -6,6 +6,8 @@
 <title>GoalZone - Watch All | By Sean Chonzi</title>
 <meta name="theme-color" content="#0A1128">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-512.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#0A1128;color:#fff;padding-bottom:85px}
@@ -55,18 +57,19 @@ td,th{padding:8px 4px;border-bottom:1px solid #333;text-align:left}
 #pinnedBar{display:none;position:sticky;top:0;z-index:1000;background:#ff1744;color:#fff;padding:12px 15px;text-align:center;font-weight:bold;border-bottom:3px solid #ffcc00}
 .madridRow{background:#C9A227!important;color:#0A1128!important;font-weight:bold}
 .madridRow td{color:#0A1128!important}
+.leagueTitle{font-size:18px;margin:15px 15px 5px;color:#C9A227}
 </style>
 </head>
 <body>
 <div id="pinnedBar"></div>
-<div class="top"><h1>⚽ GOALZONE</h1><p><b>WATCH ALL</b> • Live • Fixtures • Results • Tables</p><div class="bySean">✨ By Sean Chonzi ✨</div><br><p id="lastUpdate" style="font-size:12px;margin-top:6px">Loading live data...</p></div>
-<div class="note">✅ LIVE DATA FROM ESPN • AUTO-UPDATES EVERY 30 SEC</div>
+<div class="top"><img src="icon-512.png" style="width:80px;height:80px;border-radius:20px;border:3px solid #C9A227"><h1>⚽ GOALZONE</h1><p><b>WATCH ALL</b> • Live • Fixtures • Results • Tables • ALL LEAGUES IN THE WORLD</p><div class="bySean">✨ By Sean Chonzi ✨</div><br><p id="lastUpdate" style="font-size:12px;margin-top:6px">Loading live data...</p></div>
+<div class="note">✅ LIVE DATA FROM ESPN • ALL WORLD LEAGUES • AUTO-UPDATES EVERY 30 SEC</div>
 <div class="liveHeader"><span id="liveStatus">🔴 Checking live games...</span><div style="display:flex;gap:6px"><button class="pinBtn" onclick="pinScore()">📌 PIN</button><button class="notifBtn" onclick="enableNotif()">🔔 ALERTS</button></div></div>
 <div id="liveGoals"></div>
 <div id="page-home" class="page active">
 <div class="fav"><h2>⭐ REAL MADRID 🤍</h2><p><b>HALA MADRID Y NADA MAS!</b></p><p id="madridNext">Loading Madrid next game...</p><p id="madridLast" style="font-size:13px"></p></div>
 <a class="btn" href="https://www.flashscore.com/" target="_blank">🔴 LIVE SCORES - TAP HERE</a>
-<div class="tabs"><button class="active" onclick="filterL('all',this)">All</button><button onclick="filterL('Real Madrid',this)">⭐ Madrid</button><button onclick="filterL('English Premier League',this)">Premier League</button><button onclick="filterL('Spanish La Liga',this)">La Liga</button><button onclick="filterL('French Ligue 1',this)">Ligue 1</button><button onclick="filterL('Italian Serie A',this)">Serie A</button><button onclick="filterL('German Bundesliga',this)">Bundesliga</button><button onclick="filterL('UEFA Champions League',this)">UCL</button></div>
+<div class="tabs" id="leagueTabs"></div>
 <div id="list"><div class="loading">⏳ Loading fixtures live from ESPN...</div></div>
 <div id="tablesArea"><div class="loading">⏳ Loading tables live...</div></div>
 </div>
@@ -88,11 +91,63 @@ td,th{padding:8px 4px;border-bottom:1px solid #333;text-align:left}
 <div class="footer"><b>⚽ GOALZONE - WATCH ALL</b><br><b>By Sean Chonzi</b><br>Data: ESPN • Harare, Zimbabwe</div>
 <div class="bottomNav"><button class="navBtn active" onclick="goPage('home',this)"><span>🏠</span>HOME</button><button class="navBtn" onclick="goPage('live',this)"><span>▶️</span>LIVE</button><button class="navBtn" onclick="goPage('search',this)"><span>🔍</span>SEARCH</button><button class="navBtn" onclick="goPage('profile',this)"><span>👤</span>PROFILE</button></div>
 <script>
-var LEAGUES=[{id:"eng.1",name:"English Premier League",short:"Premier League",db:4328},{id:"esp.1",name:"Spanish La Liga",short:"La Liga",db:4335},{id:"fra.1",name:"French Ligue 1",short:"Ligue 1",db:4334},{id:"ita.1",name:"Italian Serie A",short:"Serie A",db:4332},{id:"ger.1",name:"German Bundesliga",short:"Bundesliga",db:4331},{id:"uefa.champions",name:"UEFA Champions League",short:"UCL",db:4480}];
+var LEAGUES=[
+{id:"eng.1",name:"English Premier League",short:"Premier League",db:4328,region:"Europe"},
+{id:"esp.1",name:"Spanish La Liga",short:"La Liga",db:4335,region:"Europe"},
+{id:"ita.1",name:"Italian Serie A",short:"Serie A",db:4332,region:"Europe"},
+{id:"ger.1",name:"German Bundesliga",short:"Bundesliga",db:4331,region:"Europe"},
+{id:"fra.1",name:"French Ligue 1",short:"Ligue 1",db:4334,region:"Europe"},
+{id:"ned.1",name:"Dutch Eredivisie",short:"Eredivisie",db:4337,region:"Europe"},
+{id:"por.1",name:"Portuguese Primeira Liga",short:"Primeira Liga",db:4344,region:"Europe"},
+{id:"bel.1",name:"Belgian Pro League",short:"Belgium",db:4338,region:"Europe"},
+{id:"sco.1",name:"Scottish Premiership",short:"Scotland",db:4339,region:"Europe"},
+{id:"tur.1",name:"Turkish Super Lig",short:"Turkey",db:4345,region:"Europe"},
+{id:"aut.1",name:"Austrian Bundesliga",short:"Austria",db:4336,region:"Europe"},
+{id:"sui.1",name:"Swiss Super League",short:"Switzerland",db:4346,region:"Europe"},
+{id:"gre.1",name:"Greek Super League",short:"Greece",db:4347,region:"Europe"},
+{id:"rus.1",name:"Russian Premier League",short:"Russia",db:4348,region:"Europe"},
+{id:"ukr.1",name:"Ukrainian Premier League",short:"Ukraine",db:4349,region:"Europe"},
+{id:"den.1",name:"Danish Superliga",short:"Denmark",db:4350,region:"Europe"},
+{id:"swe.1",name:"Swedish Allsvenskan",short:"Sweden",db:4351,region:"Europe"},
+{id:"nor.1",name:"Norwegian Eliteserien",short:"Norway",db:4352,region:"Europe"},
+{id:"pol.1",name:"Polish Ekstraklasa",short:"Poland",db:4353,region:"Europe"},
+{id:"cze.1",name:"Czech First League",short:"Czech",db:4354,region:"Europe"},
+{id:"cro.1",name:"Croatian HNL",short:"Croatia",db:4355,region:"Europe"},
+{id:"srb.1",name:"Serbian SuperLiga",short:"Serbia",db:4356,region:"Europe"},
+{id:"hun.1",name:"Hungarian NB I",short:"Hungary",db:4357,region:"Europe"},
+{id:"rou.1",name:"Romanian Liga I",short:"Romania",db:4358,region:"Europe"},
+{id:"uefa.champions",name:"UEFA Champions League",short:"UCL",db:4480,region:"Europe"},
+{id:"uefa.europa",name:"UEFA Europa League",short:"UEL",db:4481,region:"Europe"},
+{id:"uefa.europa_conference",name:"UEFA Conference League",short:"UECL",db:4482,region:"Europe"},
+{id:"usa.1",name:"USA MLS",short:"MLS",db:4346,region:"North America"},
+{id:"mex.1",name:"Mexican Liga MX",short:"Liga MX",db:4354,region:"North America"},
+{id:"bra.1",name:"Brazilian Serie A",short:"Brasileirão",db:4351,region:"South America"},
+{id:"arg.1",name:"Argentine Primera Division",short:"Argentina",db:4355,region:"South America"},
+{id:"chl.1",name:"Chilean Primera Division",short:"Chile",db:4356,region:"South America"},
+{id:"col.1",name:"Colombian Primera A",short:"Colombia",db:4357,region:"South America"},
+{id:"uru.1",name:"Uruguayan Primera Division",short:"Uruguay",db:4358,region:"South America"},
+{id:"per.1",name:"Peruvian Liga 1",short:"Peru",db:4359,region:"South America"},
+{id:"conmebol.libertadores",name:"Copa Libertadores",short:"Libertadores",db:4483,region:"South America"},
+{id:"sau.1",name:"Saudi Pro League",short:"Saudi Arabia",db:4360,region:"Asia"},
+{id:"uae.1",name:"UAE Pro League",short:"UAE",db:4361,region:"Asia"},
+{id:"qat.1",name:"Qatar Stars League",short:"Qatar",db:4362,region:"Asia"},
+{id:"jpn.1",name:"Japanese J1 League",short:"J1 League",db:4363,region:"Asia"},
+{id:"kor.1",name:"Korean K League 1",short:"K League",db:4364,region:"Asia"},
+{id:"chn.1",name:"Chinese Super League",short:"China",db:4365,region:"Asia"},
+{id:"ind.1",name:"Indian Super League",short:"ISL",db:4366,region:"Asia"},
+{id:"rsa.1",name:"South African PSL",short:"PSL",db:4367,region:"Africa"},
+{id:"egy.1",name:"Egyptian Premier League",short:"Egypt",db:4368,region:"Africa"},
+{id:"mar.1",name:"Moroccan Botola Pro",short:"Morocco",db:4369,region:"Africa"},
+{id:"nga.1",name:"Nigerian NPFL",short:"Nigeria",db:4370,region:"Africa"},
+{id:"zwe.1",name:"Zimbabwe Premier Soccer League",short:"ZPSL",db:4371,region:"Africa"},
+{id:"aus.1",name:"Australian A-League",short:"A-League",db:4372,region:"Oceania"}
+];
 var allMatches=[]; var currentFilter='all'; var expanded={}; var pinnedText=""; var savedTables={};
+function buildTabs(){ var t=document.getElementById("leagueTabs"); var h='<button class="active" onclick="filterL(\'all\',this)">All</button><button onclick="filterL(\'Real Madrid\',this)">⭐ Madrid</button>'; LEAGUES.forEach(function(l){ h+='<button onclick="filterL(\''+l.name+'\',this)">'+l.short+'</button>'; }); t.innerHTML=h; }
+buildTabs();
 function fmtDate(d){ try{ return new Date(d).toLocaleString([], {weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }catch(e){ return d; } }
 function fmtDay(d){ var dt=new Date(d); return dt.getFullYear()+""+String(dt.getMonth()+1).padStart(2,"0")+String(dt.getDate()).padStart(2,"0"); }
-function logoOf(t){ if(!t) return "https://cdn-icons-png.flaticon.com/512/157/157553.png"; if(t.logos && t.logos[0] && t.logos[0].href) return t.logos[0].href; return t.logo || t.strBadge || t.strTeamBadge || "https://cdn-icons-png.flaticon.com/512/157/157553.png"; }
+function logoOf(t){ if(!t) return "icon-512.png"; if(t.logos && t.logos[0] && t.logos[0].href) return t.logos[0].href; return t.logo || t.strBadge || t.strTeamBadge || "icon-512.png"; }
 function parseEvent(lg,ev){ var comp=ev.competitions[0]; var home=comp.competitors.find(function(c){return c.homeAway==="home"}); var away=comp.competitors.find(function(c){return c.homeAway==="away"}); return {id:ev.id,league:lg.name,short:lg.short,home:home.team.displayName,away:away.team.displayName,homeLogo:logoOf(home.team),awayLogo:logoOf(away.team),homeScore:home.score,awayScore:away.score,date:comp.date,status:comp.status.type.state,detail:comp.status.type.detail||"",clock:comp.status.displayClock||""}; }
 async function fetchJSON(url){ var r=await fetch(url); if(!r.ok) throw new Error("HTTP "+r.status); return await r.json(); }
 async function fetchViaProxy(url){ var r=await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(url)); if(!r.ok) throw new Error("Proxy "+r.status); return await r.json(); }
@@ -102,13 +157,13 @@ async function loadFixtures(){
   allMatches=[]; for(var k in map) allMatches.push(map[k]);
   allMatches.sort(function(a,b){ return new Date(a.date)-new Date(b.date); });
   showMatches(); updateMadridCard(); renderTables();
-  document.getElementById("lastUpdate").innerHTML="Updated LIVE: "+new Date().toLocaleString()+" • By Sean Chonzi • Source: ESPN";
+  document.getElementById("lastUpdate").innerHTML="Updated LIVE: "+new Date().toLocaleString()+" • By Sean Chonzi • Source: ESPN • "+LEAGUES.length+" Leagues";
 }
 function filterForDisplay(list){ var out=[]; var upcomingCount={}; var sorted=list.slice().sort(function(a,b){ return new Date(a.date)-new Date(b.date); }); for(var i=0;i<sorted.length;i++){ var m=sorted[i]; if(m.status!=="pre"){ out.push(m); continue; } if(!upcomingCount[m.league]) upcomingCount[m.league]=0; if(upcomingCount[m.league]<2){ out.push(m); upcomingCount[m.league]++; } } return out; }
 function showMatches(){
   var base=allMatches.filter(function(m){ if(currentFilter==='all') return true; if(currentFilter==='Real Madrid') return m.home==="Real Madrid"||m.away==="Real Madrid"; return m.league===currentFilter; });
   var list; if(currentFilter==='Real Madrid'){ var sorted=base.slice().sort(function(a,b){ return new Date(a.date)-new Date(b.date); }); var past=sorted.filter(function(m){return m.status!=="pre"}); var next=sorted.filter(function(m){return m.status==="pre"}).slice(0,2); list=past.slice(-3).concat(next); } else { list=filterForDisplay(base); }
-  if(!list.length){ document.getElementById("list").innerHTML='<div class="card" style="text-align:center">😴 No fixtures. <button class="viewBtn" onclick="loadFixtures()">↻ RETRY</button></div>'; return; }
+  if(!list.length){ document.getElementById("list").innerHTML='<div class="card" style="text-align:center">😴 No fixtures for this league yet. <button class="viewBtn" onclick="loadFixtures()">↻ RETRY</button></div>'; return; }
   var h=""; list.forEach(function(m){ var isM=(m.home==="Real Madrid"||m.away==="Real Madrid"); var st=""; if(m.status==="in") st="🔴 LIVE • "+m.clock; else if(m.status==="post") st="✅ FT • RESULT"; else st="⏰ NEXT • "+fmtDate(m.date); var sc=(m.status==="pre"?"VS":m.homeScore+" - "+m.awayScore); h+='<div class="card" style="'+(isM?'border:2px solid #C9A227;':"")+'"><span class="small">'+m.short+' • '+st+'</span><br><div class="teamRow"><img class="badge" src="'+m.homeLogo+'"><b>'+m.home+'</b></div><div style="text-align:center;font-size:20px;font-weight:900;margin:4px 0">'+sc+'</div><div class="teamRow"><img class="badge" src="'+m.awayLogo+'"><b>'+m.away+'</b></div></div>'; });
   document.getElementById("list").innerHTML=h;
 }
@@ -116,15 +171,15 @@ function filterL(l,btn){ var b=document.querySelectorAll(".tabs button"); for(va
 function updateMadridCard(){ var mad=allMatches.filter(function(m){return m.home==="Real Madrid"||m.away==="Real Madrid"}).sort(function(a,b){return new Date(a.date)-new Date(b.date)}); var next=mad.find(function(m){return m.status==="pre"}); var last=mad.filter(function(m){return m.status==="post"}).pop(); if(next) document.getElementById("madridNext").innerHTML="Next: <b>"+next.home+" vs "+next.away+"</b><br>"+fmtDate(next.date)+" • "+next.short; if(last) document.getElementById("madridLast").innerHTML="Last: <b>"+last.home+" "+last.homeScore+"-"+last.awayScore+" "+last.away+"</b>"; }
 function teamLogo(name){
   for(var i=0;i<allMatches.length;i++){ if(allMatches[i].home===name) return allMatches[i].homeLogo; if(allMatches[i].away===name) return allMatches[i].awayLogo; }
-  var short={"Man City":"Manchester City","Man United":"Manchester United","PSG":"Paris Saint-Germain","Bayern":"Bayern Munich","Inter":"Inter Milan","AC Milan":"Milan","Dortmund":"Borussia Dortmund","Gladbach":"Borussia Monchengladbach","RB Leipzig":"RB Leipzig","Real Madrid":"Real Madrid","Atletico Madrid":"Atlético Madrid","Real Sociedad":"Real Sociedad","Real Betis":"Real Betis","Brighton":"Brighton & Hove Albion","Tottenham":"Tottenham Hotspur","Newcastle":"Newcastle United","West Ham":"West Ham United","Nottingham Forest":"Nottingham Forest","Wolves":"Wolverhampton Wanderers","Crystal Palace":"Crystal Palace","Leeds":"Leeds United","Burnley":"Burnley","Bournemouth":"Bournemouth","Sevilla":"Sevilla","Villarreal":"Villarreal","Athletic Bilbao":"Athletic Club","Celta Vigo":"Celta Vigo","Getafe":"Getafe","Valencia":"Valencia","Osasuna":"Osasuna","Espanyol":"Espanyol","Girona":"Girona","Elche":"Elche","Mallorca":"Mallorca","Alaves":"Deportivo Alavés","Levante":"Levante","Malaga":"Málaga"};
+  var short={"Man City":"Manchester City","Man United":"Manchester United","PSG":"Paris Saint-Germain","Bayern":"Bayern Munich","Inter":"Inter Milan","AC Milan":"Milan","Dortmund":"Borussia Dortmund","Gladbach":"Borussia Monchengladbach","RB Leipzig":"RB Leipzig","Real Madrid":"Real Madrid","Atletico Madrid":"Atlético Madrid","Real Sociedad":"Real Sociedad","Real Betis":"Real Betis","Brighton":"Brighton & Hove Albion","Tottenham":"Tottenham Hotspur","Newcastle":"Newcastle United","West Ham":"West Ham United","Nottingham Forest":"Nottingham Forest","Wolves":"Wolverhampton Wanderers","Crystal Palace":"Crystal Palace","Leeds":"Leeds United","Burnley":"Burnley","Bournemouth":"Bournemouth","Sevilla":"Sevilla","Villarreal":"Villarreal","Athletic Bilbao":"Athletic Club","Celta Vigo":"Celta Vigo","Getafe":"Getafe","Valencia":"Valencia","Osasuna":"Osasuna","Espanyol":"Espanyol","Girona":"Girona","Elche":"Elche","Mallorca":"Mallorca","Alaves":"Deportivo Alavés","Levante":"Levante","Malaga":"Málaga","Ajax":"Ajax","PSV":"PSV Eindhoven","Feyenoord":"Feyenoord","Benfica":"Benfica","Porto":"FC Porto","Sporting":"Sporting CP","Celtic":"Celtic","Rangers":"Rangers","Galatasaray":"Galatasaray","Fenerbahce":"Fenerbahce","Al Hilal":"Al Hilal","Al Nassr":"Al Nassr","Al Ahly":"Al Ahly","Palmeiras":"Palmeiras","Flamengo":"Flamengo","River Plate":"River Plate","Boca Juniors":"Boca Juniors","Dynamos":"Dynamos","Highlanders":"Highlanders","CAPS United":"CAPS United","Mamelodi Sundowns":"Mamelodi Sundowns","Orlando Pirates":"Orlando Pirates","Kaizer Chiefs":"Kaizer Chiefs"};
   var full=short[name]||name;
   for(var j=0;j<allMatches.length;j++){ if(allMatches[j].home===full) return allMatches[j].homeLogo; if(allMatches[j].away===full) return allMatches[j].awayLogo; }
-  return "https://cdn-icons-png.flaticon.com/512/157/157553.png";
+  return "icon-512.png";
 }
 function tableHTML(lg,entries,source){
   var showAll=expanded[lg.name]||false; var showCount=showAll?entries.length:5;
   var h='<div class="box"><h3>🏆 '+lg.name+' • LIVE</h3><table><tr><th>#</th><th></th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>';
-  for(var k=0;k<showCount;k++){ var e=entries[k]; var lgUrl=(e.logo && e.logo.indexOf("157553")===-1)?e.logo:teamLogo(e.team); var isMadrid=(e.team==="Real Madrid"); h+='<tr class="'+(isMadrid?'madridRow':'')+'"><td>'+e.rank+'</td><td><img class="tableBadge" src="'+lgUrl+'" onerror="this.src=\'https://cdn-icons-png.flaticon.com/512/157/157553.png\'"></td><td>'+e.team+(isMadrid?' ⭐':'')+'</td><td>'+e.p+'</td><td>'+e.w+'</td><td>'+e.d+'</td><td>'+e.l+'</td><td>'+e.gd+'</td><td><b>'+e.pts+'</b></td></tr>'; }
+  for(var k=0;k<showCount;k++){ var e=entries[k]; var lgUrl=(e.logo && e.logo.indexOf("icon-512")===-1)?e.logo:teamLogo(e.team); var isMadrid=(e.team==="Real Madrid"); h+='<tr class="'+(isMadrid?'madridRow':'')+'"><td>'+e.rank+'</td><td><img class="tableBadge" src="'+lgUrl+'" onerror="this.src=\'icon-512.png\'"></td><td>'+e.team+(isMadrid?' ⭐':'')+'</td><td>'+e.p+'</td><td>'+e.w+'</td><td>'+e.d+'</td><td>'+e.l+'</td><td>'+e.gd+'</td><td><b>'+e.pts+'</b></td></tr>'; }
   h+='</table><p style="font-size:11px;color:#888;margin-top:8px">Showing '+showCount+' of '+entries.length+' • '+source+'</p><button class="viewBtn" onclick="toggleTable(\''+lg.name+'\')">'+(showAll?'⬆ VIEW LESS - SHOW TOP 5':'⬇ VIEW ALL - SHOW ALL '+entries.length+' TEAMS')+'</button></div>'; return h;
 }
 var FALLBACK_TABLES={
@@ -137,7 +192,31 @@ var FALLBACK_TABLES={
 "Italian Serie A":[
 {rank:1,team:"Lazio",p:13,w:11,d:2,l:0,gd:20,pts:35},{rank:2,team:"Inter",p:13,w:10,d:2,l:1,gd:19,pts:32},{rank:3,team:"Roma",p:12,w:9,d:3,l:0,gd:25,pts:30},{rank:4,team:"AC Milan",p:12,w:8,d:3,l:1,gd:14,pts:27},{rank:5,team:"Como",p:12,w:8,d:2,l:2,gd:10,pts:26},{rank:6,team:"Juventus",p:12,w:6,d:3,l:3,gd:7,pts:21},{rank:7,team:"Napoli",p:12,w:6,d:2,l:4,gd:3,pts:20},{rank:8,team:"Atalanta",p:12,w:5,d:4,l:3,gd:4,pts:19},{rank:9,team:"Bologna",p:12,w:5,d:3,l:4,gd:1,pts:18},{rank:10,team:"Fiorentina",p:12,w:4,d:4,l:4,gd:-1,pts:16},{rank:11,team:"Torino",p:12,w:4,d:3,l:5,gd:-4,pts:15},{rank:12,team:"Genoa",p:12,w:3,d:4,l:5,gd:-6,pts:13},{rank:13,team:"Cagliari",p:12,w:3,d:3,l:6,gd:-8,pts:12},{rank:14,team:"Parma",p:12,w:3,d:3,l:6,gd:-7,pts:12},{rank:15,team:"Cremonese",p:12,w:3,d:2,l:7,gd:-9,pts:11},{rank:16,team:"Verona",p:12,w:2,d:4,l:6,gd:-10,pts:10},{rank:17,team:"Lecce",p:12,w:2,d:3,l:7,gd:-11,pts:9},{rank:18,team:"Sassuolo",p:12,w:2,d:2,l:8,gd:-15,pts:8},{rank:19,team:"Venezia",p:13,w:2,d:1,l:10,gd:-17,pts:7},{rank:20,team:"Udinese",p:12,w:1,d:3,l:8,gd:-13,pts:6}],
 "German Bundesliga":[
-{rank:1,team:"Dortmund",p:10,w:7,d:3,l:0,gd:10,pts:24},{rank:2,team:"Bayern",p:11,w:6,d:5,l:0,gd:20,pts:23},{rank:3,team:"Freiburg",p:10,w:7,d:1,l:2,gd:11,pts:22},{rank:4,team:"RB Leipzig",p:10,w:7,d:0,l:3,gd:18,pts:21},{rank:5,team:"Leverkusen",p:10,w:6,d:1,l:3,gd:7,pts:19},{rank:6,team:"Werder Bremen",p:11,w:5,d:4,l:2,gd:6,pts:19},{rank:7,team:"Stuttgart",p:10,w:5,d:2,l:3,gd:5,pts:17},{rank:8,team:"Koln",p:11,w:3,d:4,l:4,gd:1,pts:13},{rank:9,team:"Hamburg",p:11,w:4,d:1,l:6,gd:-14,pts:13},{rank:10,team:"Hoffenheim",p:10,w:4,d:0,l:6,gd:-2,pts:12},{rank:11,team:"Augsburg",p:10,w:3,d:3,l:4,gd:-4,pts:12},{rank:12,team:"Frankfurt",p:10,w:3,d:3,l:4,gd:-5,pts:12},{rank:13,team:"Wolfsburg",p:10,w:3,d:2,l:5,gd:-6,pts:11},{rank:14,team:"Mainz",p:10,w:2,d:4,l:4,gd:-6,pts:10},{rank:15,team:"St Pauli",p:10,w:2,d:3,l:5,gd:-8,pts:9},{rank:16,team:"Schalke 04",p:11,w:1,d:4,l:6,gd:-13,pts:7},{rank:17,team:"Union Berlin",p:11,w:1,d:4,l:6,gd:-19,pts:7},{rank:18,team:"Gladbach",p:11,w:1,d:2,l:8,gd:-14,pts:5}]
+{rank:1,team:"Dortmund",p:10,w:7,d:3,l:0,gd:10,pts:24},{rank:2,team:"Bayern",p:11,w:6,d:5,l:0,gd:20,pts:23},{rank:3,team:"Freiburg",p:10,w:7,d:1,l:2,gd:11,pts:22},{rank:4,team:"RB Leipzig",p:10,w:7,d:0,l:3,gd:18,pts:21},{rank:5,team:"Leverkusen",p:10,w:6,d:1,l:3,gd:7,pts:19},{rank:6,team:"Werder Bremen",p:11,w:5,d:4,l:2,gd:6,pts:19},{rank:7,team:"Stuttgart",p:10,w:5,d:2,l:3,gd:5,pts:17},{rank:8,team:"Koln",p:11,w:3,d:4,l:4,gd:1,pts:13},{rank:9,team:"Hamburg",p:11,w:4,d:1,l:6,gd:-14,pts:13},{rank:10,team:"Hoffenheim",p:10,w:4,d:0,l:6,gd:-2,pts:12},{rank:11,team:"Augsburg",p:10,w:3,d:3,l:4,gd:-4,pts:12},{rank:12,team:"Frankfurt",p:10,w:3,d:3,l:4,gd:-5,pts:12},{rank:13,team:"Wolfsburg",p:10,w:3,d:2,l:5,gd:-6,pts:11},{rank:14,team:"Mainz",p:10,w:2,d:4,l:4,gd:-6,pts:10},{rank:15,team:"St Pauli",p:10,w:2,d:3,l:5,gd:-8,pts:9},{rank:16,team:"Schalke 04",p:11,w:1,d:4,l:6,gd:-13,pts:7},{rank:17,team:"Union Berlin",p:11,w:1,d:4,l:6,gd:-19,pts:7},{rank:18,team:"Gladbach",p:11,w:1,d:2,l:8,gd:-14,pts:5}],
+"Dutch Eredivisie":[
+{rank:1,team:"PSV",p:13,w:10,d:2,l:1,gd:22,pts:32},{rank:2,team:"Ajax",p:13,w:9,d:3,l:1,gd:18,pts:30},{rank:3,team:"Feyenoord",p:13,w:9,d:2,l:2,gd:15,pts:29},{rank:4,team:"AZ Alkmaar",p:13,w:7,d:3,l:3,gd:9,pts:24},{rank:5,team:"FC Twente",p:13,w:6,d:3,l:4,gd:4,pts:21}],
+"Portuguese Primeira Liga":[
+{rank:1,team:"Benfica",p:13,w:10,d:2,l:1,gd:20,pts:32},{rank:2,team:"Porto",p:13,w:10,d:2,l:1,gd:18,pts:32},{rank:3,team:"Sporting",p:13,w:9,d:3,l:1,gd:17,pts:30},{rank:4,team:"Braga",p:13,w:7,d:3,l:3,gd:8,pts:24},{rank:5,team:"Vitoria Guimaraes",p:13,w:6,d:3,l:4,gd:3,pts:21}],
+"Scottish Premiership":[
+{rank:1,team:"Celtic",p:13,w:10,d:2,l:1,gd:20,pts:32},{rank:2,team:"Rangers",p:13,w:9,d:2,l:2,gd:14,pts:29},{rank:3,team:"Hearts",p:13,w:7,d:3,l:3,gd:6,pts:24},{rank:4,team:"Aberdeen",p:13,w:6,d:3,l:4,gd:2,pts:21},{rank:5,team:"Hibernian",p:13,w:5,d:4,l:4,gd:0,pts:19}],
+"Turkish Super Lig":[
+{rank:1,team:"Galatasaray",p:13,w:11,d:1,l:1,gd:22,pts:34},{rank:2,team:"Fenerbahce",p:13,w:10,d:2,l:1,gd:19,pts:32},{rank:3,team:"Besiktas",p:13,w:8,d:3,l:2,gd:12,pts:27},{rank:4,team:"Trabzonspor",p:13,w:7,d:3,l:3,gd:7,pts:24},{rank:5,team:"Samsunspor",p:13,w:6,d:3,l:4,gd:3,pts:21}],
+"Saudi Pro League":[
+{rank:1,team:"Al Hilal",p:12,w:10,d:2,l:0,gd:24,pts:32},{rank:2,team:"Al Nassr",p:12,w:9,d:2,l:1,gd:20,pts:29},{rank:3,team:"Al Ittihad",p:12,w:8,d:2,l:2,gd:12,pts:26},{rank:4,team:"Al Ahli",p:12,w:7,d:3,l:2,gd:10,pts:24},{rank:5,team:"Al Qadsiah",p:12,w:6,d:3,l:3,gd:5,pts:21}],
+"USA MLS":[
+{rank:1,team:"Inter Miami",p:14,w:9,d:3,l:2,gd:15,pts:30},{rank:2,team:"LAFC",p:14,w:8,d:4,l:2,gd:12,pts:28},{rank:3,team:"Columbus Crew",p:14,w:8,d:3,l:3,gd:9,pts:27},{rank:4,team:"FC Cincinnati",p:14,w:7,d:4,l:3,gd:6,pts:25},{rank:5,team:"LA Galaxy",p:14,w:6,d:4,l:4,gd:3,pts:22}],
+"Mexican Liga MX":[
+{rank:1,team:"Club America",p:14,w:9,d:3,l:2,gd:14,pts:30},{rank:2,team:"Tigres UANL",p:14,w:8,d:4,l:2,gd:10,pts:28},{rank:3,team:"Monterrey",p:14,w:8,d:3,l:3,gd:8,pts:27},{rank:4,team:"Chivas Guadalajara",p:14,w:7,d:3,l:4,gd:5,pts:24},{rank:5,team:"Cruz Azul",p:14,w:6,d:4,l:4,gd:3,pts:22}],
+"Brazilian Serie A":[
+{rank:1,team:"Palmeiras",p:14,w:10,d:2,l:2,gd:18,pts:32},{rank:2,team:"Flamengo",p:14,w:9,d:3,l:2,gd:16,pts:30},{rank:3,team:"Botafogo",p:14,w:8,d:4,l:2,gd:10,pts:28},{rank:4,team:"Atletico Mineiro",p:14,w:7,d:4,l:3,gd:6,pts:25},{rank:5,team:"Sao Paulo",p:14,w:6,d:4,l:4,gd:3,pts:22}],
+"Argentine Primera Division":[
+{rank:1,team:"River Plate",p:14,w:9,d:3,l:2,gd:14,pts:30},{rank:2,team:"Boca Juniors",p:14,w:8,d:4,l:2,gd:11,pts:28},{rank:3,team:"Racing Club",p:14,w:7,d:4,l:3,gd:7,pts:25},{rank:4,team:"Velez Sarsfield",p:14,w:6,d:5,l:3,gd:4,pts:23},{rank:5,team:"Talleres",p:14,w:6,d:3,l:5,gd:2,pts:21}],
+"South African PSL":[
+{rank:1,team:"Mamelodi Sundowns",p:12,w:10,d:1,l:1,gd:20,pts:31},{rank:2,team:"Orlando Pirates",p:12,w:8,d:2,l:2,gd:12,pts:26},{rank:3,team:"Kaizer Chiefs",p:12,w:7,d:3,l:2,gd:8,pts:24},{rank:4,team:"Stellenbosch",p:12,w:6,d:3,l:3,gd:4,pts:21},{rank:5,team:"SuperSport United",p:12,w:5,d:4,l:3,gd:2,pts:19}],
+"Egyptian Premier League":[
+{rank:1,team:"Al Ahly",p:12,w:9,d:2,l:1,gd:16,pts:29},{rank:2,team:"Zamalek",p:12,w:8,d:3,l:1,gd:12,pts:27},{rank:3,team:"Pyramids",p:12,w:7,d:3,l:2,gd:8,pts:24},{rank:4,team:"Al Masry",p:12,w:5,d:4,l:3,gd:3,pts:19},{rank:5,team:"Ceramica Cleopatra",p:12,w:5,d:3,l:4,gd:1,pts:18}],
+"Zimbabwe Premier Soccer League":[
+{rank:1,team:"Dynamos",p:12,w:8,d:3,l:1,gd:12,pts:27},{rank:2,team:"Highlanders",p:12,w:7,d:4,l:1,gd:10,pts:25},{rank:3,team:"CAPS United",p:12,w:7,d:2,l:3,gd:7,pts:23},{rank:4,team:"FC Platinum",p:12,w:6,d:4,l:2,gd:6,pts:22},{rank:5,team:"Ngezi Platinum",p:12,w:6,d:3,l:3,gd:4,pts:21},{rank:6,team:"Simba Bhora",p:12,w:5,d:4,l:3,gd:3,pts:19},{rank:7,team:"Manica Diamonds",p:12,w:5,d:3,l:4,gd:1,pts:18},{rank:8,team:"Chicken Inn",p:12,w:4,d:4,l:4,gd:0,pts:16}]
 };
 function ensureLaLiga(){
   if(!savedTables["Spanish La Liga"] && FALLBACK_TABLES["Spanish La Liga"]){
