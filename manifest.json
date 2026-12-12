@@ -1,7 +1,7 @@
 {
   "name": "GoalZone - Watch All | By Sean Chonzi",
   "short_name": "GoalZone",
-  "description": "GoalZone - Watch All • Live • Fixtures • Results • Tables • All Leagues • By Sean Chonzi • Harare, Zimbabwe",
+  "description": "GoalZone - Watch All • Live • Fixtures • Results • Tables • Season 2026-27 • By Sean Chonzi • Harare, Zimbabwe",
   "id": "/index.html",
   "start_url": "./index.html",
   "scope": "./",
